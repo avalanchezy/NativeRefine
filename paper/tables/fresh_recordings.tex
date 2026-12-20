@@ -1,0 +1,17 @@
+\begin{table*}[t]
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Recording-level results show the contributions to the equal-recording fresh TUM summary. Shared-scale point error is relative; shared-scale translation T is in cm. N counts windows. Best displayed values and ties are bold.}
+\label{tab:fresh-recordings}
+\begin{tabular}{llrrrrrrr}
+\toprule
+Recording & Model & $N$ & \multicolumn{3}{c}{Shared point relative $\downarrow$} & \multicolumn{3}{c}{Shared $T$ (cm) $\downarrow$} \\
+ & & & Native & BA+refit & Ours & Native & BA+refit & Ours \\
+\midrule
+Far & MapAnything & 15 & 0.0872 & 0.0878 & \textbf{0.0842} & 5.64 & \textbf{3.77} & 3.87 \\
+Teddy & MapAnything & 77 & \textbf{0.1784} & 0.1926 & 0.1786 & 3.90 & 3.41 & \textbf{3.04} \\
+Far & Pi3X & 15 & 0.0245 & 0.0280 & \textbf{0.0227} & 4.44 & 3.83 & \textbf{2.82} \\
+Teddy & Pi3X & 77 & 0.1115 & 0.1149 & \textbf{0.1108} & 1.67 & 1.79 & \textbf{1.64} \\
+\bottomrule
+\end{tabular}
+\end{table*}

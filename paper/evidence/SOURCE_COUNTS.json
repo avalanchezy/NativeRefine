@@ -1,0 +1,71 @@
+{
+  "cohort_model_cells": 12,
+  "cohorts": {
+    "nusc_map_dev": {
+      "windows": 18,
+      "groups": 6,
+      "phase": "development"
+    },
+    "tart_map_dev": {
+      "windows": 256,
+      "groups": 1,
+      "phase": "development"
+    },
+    "nusc_pi3x_dev": {
+      "windows": 18,
+      "groups": 6,
+      "phase": "development"
+    },
+    "tart_pi3x_dev": {
+      "windows": 256,
+      "groups": 1,
+      "phase": "development"
+    },
+    "map_nusc_cal": {
+      "windows": 15,
+      "groups": 4,
+      "phase": "previously_observed"
+    },
+    "map_tart_cal": {
+      "windows": 64,
+      "groups": 2,
+      "phase": "previously_observed"
+    },
+    "map_tum_observed": {
+      "windows": 155,
+      "groups": 3,
+      "phase": "previously_observed"
+    },
+    "map_fresh_tum": {
+      "windows": 92,
+      "groups": 2,
+      "phase": "fresh_frozen"
+    },
+    "pi3x_nusc_cal": {
+      "windows": 15,
+      "groups": 4,
+      "phase": "previously_observed"
+    },
+    "pi3x_tart_cal": {
+      "windows": 64,
+      "groups": 2,
+      "phase": "previously_observed"
+    },
+    "pi3x_tum_observed": {
+      "windows": 155,
+      "groups": 3,
+      "phase": "previously_observed"
+    },
+    "pi3x_fresh_tum": {
+      "windows": 92,
+      "groups": 2,
+      "phase": "fresh_frozen"
+    }
+  },
+  "final_runs": 10,
+  "dev_model_windows": 548,
+  "final_model_windows": 652,
+  "evidence_kind": "Published aggregate and scalar per-window evidence; not redistributed raw predictions",
+  "path_redaction": "Absolute source locations replaced with external-source/basename; original private evidence is unchanged",
+  "missing_diagnostic": "DEV centered_joint SO3 rotation absent; reported as --, never imputed"
+}

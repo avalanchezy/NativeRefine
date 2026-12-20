@@ -1,0 +1,17 @@
+\begin{table*}[t]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\caption{The DEV $2\times2$ ablation separates nuisance centering from warm depth transfer. All arms use 320 joint updates; transfer adds 80 depth updates. P is shared-scale point-relative error; ST is shared-scale translation in cm. Results are equal-group means under the same four-arm comparison in every cohort.}
+\label{tab:ablation-2x2}
+\begin{tabular}{llrrrrrrrr}
+\toprule
+Cohort & Model & \multicolumn{2}{c}{Soft joint} & \multicolumn{2}{c}{Soft transfer} & \multicolumn{2}{c}{Centered joint} & \multicolumn{2}{c}{Centered transfer} \\
+ & & P $\downarrow$ & ST $\downarrow$ & P $\downarrow$ & ST $\downarrow$ & P $\downarrow$ & ST $\downarrow$ & P $\downarrow$ & ST $\downarrow$ \\
+\midrule
+nuScenes DEV & MapAnything & 0.0903 & 44.14 & 0.0884 & 45.28 & 0.0902 & \textbf{43.48} & \textbf{0.0876} & 44.76 \\
+nuScenes DEV & Pi3X & 0.0624 & 29.39 & 0.0611 & 30.26 & 0.0624 & \textbf{29.38} & \textbf{0.0608} & 30.63 \\
+TartanAir DEV & MapAnything & 0.2750 & 2.49 & 0.2730 & 2.40 & 0.2746 & 1.98 & \textbf{0.2721} & \textbf{1.92} \\
+TartanAir DEV & Pi3X & 0.1751 & 2.41 & 0.1751 & 2.29 & 0.1742 & 1.46 & \textbf{0.1737} & \textbf{1.40} \\
+\bottomrule
+\end{tabular}
+\end{table*}

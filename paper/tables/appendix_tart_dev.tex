@@ -1,0 +1,27 @@
+\begin{table*}[t]
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{TartanAir DEV: depth, camera, and shared-scale errors resolve the effects of the seven method variants. D denotes depth, R rotation, T translation, and P point error; SA means independently scale-aligned, while shared P and T use one common scale. Results are equal-group means; best displayed values and ties are bold. Joint SO(3) diagnostic unavailable (--).}
+\label{tab:appendix-tart-dev}
+\begin{tabular}{llrrrrrrr}
+\toprule
+Model & Method & Raw D & SA D & Orig. R & SO(3) R & SA T & Shared P & Shared T \\
+ & & AbsRel $\downarrow$ & AbsRel $\downarrow$ & ($^\circ$) $\downarrow$ & ($^\circ$) $\downarrow$ & (cm) $\downarrow$ & relative $\downarrow$ & (cm) $\downarrow$ \\
+\midrule
+MapAnything & Native & 1.5223 & 0.2227 & 0.456 & 0.456 & 3.77 & 0.2761 & 5.59 \\
+MapAnything & Centered joint & 1.5223 & 0.2227 & 0.134 & -- & \textbf{0.65} & 0.2746 & 1.98 \\
+MapAnything & NativeRefine & \textbf{1.5212} & \textbf{0.2208} & 0.134 & 0.137 & \textbf{0.65} & \textbf{0.2721} & \textbf{1.92} \\
+MapAnything & BA + native depth & 1.5223 & 0.2227 & \textbf{0.022} & \textbf{0.022} & 0.83 & 0.2753 & 3.50 \\
+MapAnything & BA + refit & 1.5224 & 0.2216 & \textbf{0.022} & \textbf{0.022} & 0.83 & 0.2738 & 3.41 \\
+MapAnything & Ours cameras + native depth & 1.5223 & 0.2227 & 0.134 & 0.137 & \textbf{0.65} & 0.2746 & 1.98 \\
+MapAnything & Ours cameras + cold refit & \textbf{1.5212} & \textbf{0.2208} & 0.134 & 0.137 & \textbf{0.65} & \textbf{0.2721} & \textbf{1.92} \\
+Pi3X & Native & 0.1705 & 0.1414 & 0.150 & 0.158 & 1.49 & 0.1750 & 2.55 \\
+Pi3X & Centered joint & 0.1705 & 0.1414 & 0.068 & -- & \textbf{0.32} & 0.1742 & 1.46 \\
+Pi3X & NativeRefine & \textbf{0.1701} & \textbf{0.1411} & 0.068 & 0.064 & \textbf{0.32} & \textbf{0.1737} & \textbf{1.40} \\
+Pi3X & BA + native depth & 0.1705 & 0.1414 & \textbf{0.021} & \textbf{0.021} & 0.39 & 0.1748 & 1.95 \\
+Pi3X & BA + refit & \textbf{0.1701} & 0.1417 & \textbf{0.021} & \textbf{0.021} & 0.39 & 0.1750 & 1.85 \\
+Pi3X & Ours cameras + native depth & 0.1705 & 0.1414 & 0.068 & 0.064 & \textbf{0.32} & 0.1742 & 1.46 \\
+Pi3X & Ours cameras + cold refit & \textbf{0.1701} & \textbf{0.1411} & 0.068 & 0.064 & \textbf{0.32} & \textbf{0.1737} & \textbf{1.40} \\
+\bottomrule
+\end{tabular}
+\end{table*}

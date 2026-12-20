@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nativerefine"
+version = "1.0.0"
+description = "Nuisance-aware refinement of feed-forward 3D geometry (ICLR 2027)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = ["numpy>=1.24", "torch>=2.1", "pillow>=10"]
+
+[project.optional-dependencies]
+demo = ["einops>=0.8", "huggingface_hub", "opencv-python", "rich>=14", "safetensors", "torchvision", "tqdm"]
+test = ["pytest"]
+
+[project.urls]
+Homepage = "https://github.com/avalanchezy/NativeRefine"
+
+[tool.setuptools]
+packages = ["nativerefine"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "tests"]

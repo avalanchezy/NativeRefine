@@ -1,0 +1,23 @@
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\caption{NativeRefine achieves lower camera errors than official EPO in all ten previously evaluated cohort--model cells. Each cell is original acos rotation (degrees) / independently scale-aligned (SA) translation (cm). The camera-only comparison shares native inputs and complete coverage; EPO uses edge alignment, focal/depth optimization and a variable iteration budget. Matched dense-refit results and the uniform SO(3) diagnostic appear in Tables~\ref{tab:main-reconstruction} and~\ref{tab:main-cameras}.}
+\label{tab:epo-historical}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+ & & & \multicolumn{4}{c}{Original $R$ ($^\circ$) $\downarrow$ / SA $T$ (cm) $\downarrow$} \\
+Observed cohort & Model & $N/G$ & Native & BA-prior & EPO & Ours \\
+\midrule
+nuScenes DEV & Map & 18/6 & 1.405 / 40.128 & 1.147 / 26.309 & 0.946 / 29.778 & 0.917 / 28.868 \\
+nuScenes DEV & $\pi^3$X & 18/6 & 1.107 / 30.133 & 1.080 / 20.147 & 3.235 / 49.650 & 0.780 / 21.820 \\
+nuScenes CAL & Map & 15/4 & 1.196 / 22.162 & 1.241 / 24.093 & 1.349 / 31.616 & 0.790 / 18.763 \\
+nuScenes CAL & $\pi^3$X & 15/4 & 0.667 / 14.316 & 1.349 / 16.750 & 1.580 / 19.902 & 0.620 / 12.587 \\
+TartanAir DEV & Map & 256/1 & 0.456 / 3.775 & 0.022 / 0.831 & 0.371 / 1.294 & 0.134 / 0.653 \\
+TartanAir DEV & $\pi^3$X & 256/1 & 0.150 / 1.487 & 0.021 / 0.392 & 0.100 / 0.619 & 0.068 / 0.317 \\
+TartanAir CAL & Map & 64/2 & 0.496 / 5.070 & 0.118 / 1.934 & 1.111 / 6.283 & 0.176 / 1.437 \\
+TartanAir CAL & $\pi^3$X & 64/2 & 0.161 / 2.170 & 0.120 / 1.374 & 0.923 / 3.213 & 0.146 / 1.155 \\
+TUM observed & Map & 155/3 & 0.736 / 1.278 & 0.537 / 0.874 & 0.762 / 1.957 & 0.562 / 0.754 \\
+TUM observed & $\pi^3$X & 155/3 & 0.384 / 0.643 & 0.538 / 0.750 & 0.480 / 0.858 & 0.411 / 0.655 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,26 @@
+\begin{table*}[t]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\caption{NativeRefine improves both shared-scale errors in 10/12 cohort--model cells versus native and in 10/12 versus BA+refit. Point error is relative; translation uses the same fitted scale and is reported in cm. Equal physical-group means give far and teddy equal weight in fresh TUM. Bold marks the best displayed values, including ties.}
+\label{tab:main-reconstruction}
+\begin{tabular}{llrrrrrr}
+\toprule
+Cohort & Model & \multicolumn{3}{c}{Shared-scale point relative $\downarrow$} & \multicolumn{3}{c}{Shared-scale $T$ (cm) $\downarrow$} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+ & & Native & BA+refit & Ours & Native & BA+refit & Ours \\
+\midrule
+nuScenes DEV & MapAnything & 0.0903 & \textbf{0.0873} & 0.0876 & 53.10 & \textbf{41.33} & 44.76 \\
+nuScenes DEV & Pi3X & 0.0623 & \textbf{0.0606} & 0.0608 & 35.81 & \textbf{28.31} & 30.63 \\
+TartanAir DEV & MapAnything & 0.2761 & 0.2738 & \textbf{0.2721} & 5.59 & 3.41 & \textbf{1.92} \\
+TartanAir DEV & Pi3X & 0.1750 & 0.1750 & \textbf{0.1737} & 2.55 & 1.85 & \textbf{1.40} \\
+nuScenes CAL & MapAnything & 0.1668 & 0.1660 & \textbf{0.1657} & 28.73 & 30.83 & \textbf{26.96} \\
+nuScenes CAL & Pi3X & \textbf{0.0898} & 0.0900 & \textbf{0.0898} & 17.19 & 20.13 & \textbf{15.85} \\
+TartanAir CAL & MapAnything & 0.1791 & 0.1773 & \textbf{0.1742} & 8.54 & 5.81 & \textbf{3.27} \\
+TartanAir CAL & Pi3X & 0.0707 & 0.0706 & \textbf{0.0700} & 3.12 & \textbf{2.78} & \textbf{2.78} \\
+TUM observed & MapAnything & 0.0445 & 0.0478 & \textbf{0.0433} & 1.91 & 1.58 & \textbf{1.34} \\
+TUM observed & Pi3X & 0.0289 & 0.0315 & \textbf{0.0288} & \textbf{0.77} & 0.88 & 0.80 \\
+TUM fresh & MapAnything & 0.1328 & 0.1402 & \textbf{0.1314} & 4.77 & 3.59 & \textbf{3.45} \\
+TUM fresh & Pi3X & 0.0680 & 0.0715 & \textbf{0.0667} & 3.05 & 2.81 & \textbf{2.23} \\
+\bottomrule
+\end{tabular}
+\end{table*}

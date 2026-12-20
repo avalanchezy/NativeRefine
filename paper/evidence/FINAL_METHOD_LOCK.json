@@ -1,0 +1,82 @@
+{
+  "date": "2026-09-21",
+  "method": "centered_transfer",
+  "stage1_steps": 320,
+  "refit_steps": 80,
+  "seed": 42,
+  "sequences": [
+    "rgbd_dataset_freiburg3_nostructure_texture_far",
+    "rgbd_dataset_freiburg3_teddy"
+  ],
+  "comparators": [
+    "native",
+    "centered_joint",
+    "candidate_warm_transfer",
+    "ba_native_depth",
+    "ba_native_refit",
+    "candidate_native_depth",
+    "candidate_native_refit"
+  ],
+  "old_cohorts_previously_observed": true,
+  "source_identity": {
+    "method": {
+      "root": "external-source/revision_r2",
+      "stage1_and_refit": "scale_transfer/scale_transfer_refinement.py",
+      "center_prior": "pose_geometry",
+      "controls": "final_validation/dense_controls.py",
+      "proper_ba": "../revision_r1/code/ba_identifiable.py",
+      "learning_rate": 0.03,
+      "center_sigma_native_depth_fraction": 0.02,
+      "nuisance_bound": 0.7,
+      "nuisance_prior": 1e-06,
+      "depth_log_ratio_bound": 0.35
+    },
+    "checkpoints": {
+      "adapter": "external-source/native_adapter.py",
+      "backend": "external-source/backends.py",
+      "mapanything_model": "external-source/model",
+      "mapanything_reference": "external-source/map-anything",
+      "pi3x": "external-source/pi3X.safetensors",
+      "pi3_reference": "external-source/Pi3",
+      "map_inputs": "RGB and calibrated K; established adapter TF32=true",
+      "pi3x_inputs": "RGB-only backbone; established adapter TF32=false; calibrated K available to refiner"
+    },
+    "matcher": {
+      "reference": "external-source/GGPT",
+      "variant": "romav2-base",
+      "roma": "external-source/romav2.pt",
+      "superpoint": "external-source/superpoint_v1.pth",
+      "selection": "bidirectional adjacent RGB pairs; stride8 origin4; overlap>=0.5; cycle<=1.5px; at most1024 per direction; no GT"
+    },
+    "scorer": "Frozen geometry64-score-v1 plus reconstruction_metrics shared depth-derived scale; full common GT support and equal physical-group means",
+    "fallback": "Fewer than16 matches or nonfinite refinement emits explicit native fallback; failed properBA retains native camera fallback with solver receipt, not labeled a BA solution; all emitted windows retained",
+    "rotation_diagnostic": "For every method and GT, float64 first-reference relative rotations projected to SO(3) by SVD with determinant correction and error angle by atan2; original scores also preserved"
+  },
+  "fresh_protocol": {
+    "source": "../FRESH_TUM_PROTOCOL.md",
+    "association_max_delta_seconds": 0.03,
+    "minimum_associated_frames": 256,
+    "frame_offsets": [
+      0,
+      10,
+      20
+    ],
+    "window_step": 30,
+    "resolution_hw": [
+      336,
+      448
+    ],
+    "all_complete_windows": true,
+    "freshness": "Not previously used to adjust this refiner; no assertion of exclusion from backbone pretraining"
+  },
+  "decision_evidence": {
+    "phase": "development only, before any fresh native forward",
+    "full_model_windows": 548,
+    "unique_input_windows": 274,
+    "fallbacks": 0,
+    "native_and_candidate_source_parity": "exact casewise scores and coherent metrics in all four cohorts",
+    "decision": "Advance one unchanged candidate: shared-scale point and translation means improve over native on all four DEV cohorts; both beat matchedBA+refit on TartanAir but not nuScenes. Rotation benefits and reconstruction benefits are complementary, not universal superiority. Warm start itself is not claimed essential.",
+    "no_domain_specific_selection": true,
+    "no_fresh_data_retuning": true
+  }
+}

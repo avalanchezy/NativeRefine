@@ -1,0 +1,26 @@
+\begin{table*}[t]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\caption{Camera metrics separate rotation accuracy from scale-aligned translation accuracy across the twelve cohort--model cells. Rotation projects predicted and GT relative rotations to SO(3); SA T denotes independently scale-aligned translation. Lower is better; best displayed values and ties are bold.}
+\label{tab:main-cameras}
+\begin{tabular}{llrrrrrr}
+\toprule
+Cohort & Model & \multicolumn{3}{c}{SO(3) rotation ($^\circ$) $\downarrow$} & \multicolumn{3}{c}{SA $T$ (cm) $\downarrow$} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+ & & Native & BA+refit & Ours & Native & BA+refit & Ours \\
+\midrule
+nuScenes DEV & MapAnything & 1.405 & 1.147 & \textbf{0.917} & 40.13 & \textbf{26.31} & 28.87 \\
+nuScenes DEV & Pi3X & 1.111 & 1.080 & \textbf{0.784} & 30.13 & \textbf{20.15} & 21.82 \\
+TartanAir DEV & MapAnything & 0.456 & \textbf{0.022} & 0.137 & 3.77 & 0.83 & \textbf{0.65} \\
+TartanAir DEV & Pi3X & 0.158 & \textbf{0.021} & 0.064 & 1.49 & 0.39 & \textbf{0.32} \\
+nuScenes CAL & MapAnything & 1.196 & 1.241 & \textbf{0.791} & 22.16 & 24.09 & \textbf{18.76} \\
+nuScenes CAL & Pi3X & 0.668 & 1.349 & \textbf{0.619} & 14.32 & 16.75 & \textbf{12.59} \\
+TartanAir CAL & MapAnything & 0.496 & \textbf{0.118} & 0.179 & 5.07 & 1.93 & \textbf{1.44} \\
+TartanAir CAL & Pi3X & 0.169 & \textbf{0.120} & 0.150 & 2.17 & 1.37 & \textbf{1.16} \\
+TUM observed & MapAnything & 0.736 & \textbf{0.537} & 0.562 & 1.28 & 0.87 & \textbf{0.75} \\
+TUM observed & Pi3X & \textbf{0.387} & 0.538 & 0.414 & \textbf{0.64} & 0.75 & 0.66 \\
+TUM fresh & MapAnything & 1.345 & \textbf{0.721} & 1.042 & 3.24 & \textbf{1.55} & 1.87 \\
+TUM fresh & Pi3X & \textbf{0.616} & 0.724 & 0.666 & 1.82 & 1.44 & \textbf{1.33} \\
+\bottomrule
+\end{tabular}
+\end{table*}

@@ -1,0 +1,2412 @@
+{
+ "schema": "nativerefine-appendix-n-evidence-v2",
+ "metrics": [
+  "P",
+  "ST_m",
+  "R_deg",
+  "SA_T_m"
+ ],
+ "source_versions": [
+  {
+   "name": "MegaSaM",
+   "repository": "https://github.com/mega-sam/mega-sam",
+   "commit": "a27b4e633c5cc0828a62ed943ef9f6505705fd3f"
+  },
+  {
+   "name": "pyARBA",
+   "repository": "https://github.com/nkyriazis/pyarba",
+   "commit": "32cdfc46597e1edb67a4c0af61590ad0d4396edc"
+  },
+  {
+   "name": "EPO",
+   "repository": "https://github.com/mattiadurso/EPO",
+   "commit": "13bee33d10824b9b34f6276ed7fb583ed7bb9981"
+  },
+  {
+   "name": "Any2Full",
+   "repository": "https://github.com/zhiyuandaily/Any2Full",
+   "commit": "780edf6be2bf9260f1cce8e4ddbcb52d7bcdae9e"
+  },
+  {
+   "name": "CUT3R",
+   "repository": "https://github.com/CUT3R/CUT3R",
+   "commit": "8bc15dc92a6d7fd92920b4ec81540d3dec7d3ecf"
+  },
+  {
+   "name": "MonST3R",
+   "repository": "https://github.com/Junyi42/monst3r",
+   "commit": "574cc77ad278bad582f470e5382624e01f8769a7"
+  },
+  {
+   "name": "Test3R",
+   "repository": "https://github.com/nopQAQ/Test3R",
+   "commit": "a2eb94bc716df27521f053d417fcf6afa9870ff5"
+  },
+  {
+   "name": "GGPT",
+   "repository": "https://github.com/ChenYutongTHU/GGPT",
+   "commit": "7e5fbdcb21e555ee58a7cf19f9485947e214f87e"
+  },
+  {
+   "name": "FreeGeometry",
+   "repository": "https://github.com/yuhangdai427/Free-Geometry",
+   "commit": "4190b246eb167b70517b52bdd76624ccb9cdd22d"
+  },
+  {
+   "name": "RobustCVD",
+   "repository": "https://github.com/facebookresearch/robust_cvd",
+   "commit": "15d43d9b48f5d0fa4b69f860f2fff342c97cd48f"
+  },
+  {
+   "name": "MASt3R-SLAM",
+   "repository": "https://github.com/rmurai0610/MASt3R-SLAM",
+   "commit": "e6f4e3d474fad0e11f561482012be864ba8c3f17"
+  },
+  {
+   "name": "DROID-SLAM",
+   "repository": "https://github.com/princeton-vl/DROID-SLAM",
+   "commit": "2dfd39f0dcad44012ca7bbb8aa70b55edbfa9c99"
+  }
+ ],
+ "same_init": {
+  "note": "Known-K MapAnything (map) and Pi3X cells on the 567 temporal windows. Every method starts from the same native depth, cameras and intrinsics; values are equal physical-group means on the paired windows of each panel.",
+  "cells": [
+   {
+    "cell_id": "map-dev",
+    "backbone": "map",
+    "dataset": "TartanAir-v1",
+    "split": "DEV",
+    "windows": 256,
+    "paired_scored": 256,
+    "panels": [
+     {
+      "panel_id": "cvd",
+      "rows": [
+       {
+        "row_id": "nr",
+        "label": "NativeRefine",
+        "metrics": {
+         "P": 0.2721479392973249,
+         "ST_m": 0.019196136847157784,
+         "R_deg": 0.13736296629215347,
+         "SA_T_m": 0.006535629978160784
+        }
+       },
+       {
+        "row_id": "megasam-cvd",
+        "label": "MegaSaM depth stage (CVD)",
+        "metrics": {
+         "P": 0.28296338245513664,
+         "ST_m": 0.054429989159090426,
+         "R_deg": 0.45625736889249296,
+         "SA_T_m": 0.03774735140818104
+        }
+       }
+      ]
+     },
+     {
+      "panel_id": "pyarba",
+      "rows": [
+       {
+        "row_id": "nr",
+        "label": "NativeRefine",
+        "metrics": {
+         "P": 0.27214793929732495,
+         "ST_m": 0.019196136847157787,
+         "R_deg": 0.1373629662921535,
+         "SA_T_m": 0.006535629978160784
+        }
+       },
+       {
+        "row_id": "pyarba",
+        "label": "pyARBA",
+        "metrics": {
+         "P": 0.2752577176722012,
+         "ST_m": 0.03448267339897287,
+         "R_deg": 0.02030097612095753,
+         "SA_T_m": 0.001613948788486541
+        }
+       }
+      ]
+     },
+     {
+      "panel_id": "epo",
+      "rows": [
+       {
+        "row_id": "nr",
+        "label": "NativeRefine",
+        "metrics": {
+         "P": 0.27214793929732495,
+         "ST_m": 0.019196136847157787,
+         "R_deg": 0.1373629662921535,
+         "SA_T_m": 0.006535629978160784
+        }
+       },
+       {
+        "row_id": "epo-any2full",
+        "label": "EPO + Any2Full",
+        "metrics": {
+         "P": 6.261085370391821,
+         "ST_m": 0.06062795425931446,
+         "R_deg": 0.24666454748375496,
+         "SA_T_m": 0.016498827931639953
+        }
+       },
+       {
+        "row_id": "native",
+        "label": "Native",
+        "metrics": {
+         "P": 0.2760508535331856,
+         "ST_m": 0.05590295379407075,
+         "R_deg": 0.456257368892493,
+         "SA_T_m": 0.03774735140818104
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "cell_id": "map-cal",
+    "backbone": "map",
+    "dataset": "TartanAir-v1",
+    "split": "CAL",
+    "windows": 64,
+    "paired_scored": 64,
+    "panels": [
+     {
+      "panel_id": "cvd",
+      "rows": [
+       {
+        "row_id": "nr",
+        "label": "NativeRefine",
+        "metrics": {
+         "P": 0.1742280361074225,
+         "ST_m": 0.0325570346864628,
+         "R_deg": 0.17409268596533378,
+         "SA_T_m": 0.014239084747012212
+        }
+       },
+       {
+        "row_id": "megasam-cvd",
+        "label": "MegaSaM depth stage (CVD)",
+        "metrics": {
+         "P": 0.19921000199024327,
+         "ST_m": 0.10220232064922669,
+         "R_deg": 0.49571864288351514,
+         "SA_T_m": 0.05070220466259549
+        }
+       }
+      ]
+     },
+     {
+      "panel_id": "pyarba",
+      "rows": [
+       {
+        "row_id": "nr",
+        "label": "NativeRefine",
+        "metrics": {
+         "P": 0.17422803610742246,
+         "ST_m": 0.0325570346864628,
+         "R_deg": 0.17409268596533378,
+         "SA_T_m": 0.01423908474701221
+        }
+       },
+       {
+        "row_id": "pyarba",
+        "label": "pyARBA",
+        "metrics": {
+         "P": 0.17844345657235158,
+         "ST_m": 0.06334065237251628,
+         "R_deg": 0.12238596331180644,
+         "SA_T_m": 0.011035024110639826
+        }
+       }
+      ]
+     },
+     {
+      "panel_id": "epo",
+      "rows": [
+       {
+        "row_id": "nr",
+        "label": "NativeRefine",
+        "metrics": {
+         "P": 0.17422803610742246,
+         "ST_m": 0.0325570346864628,
+         "R_deg": 0.17409268596533378,
+         "SA_T_m": 0.01423908474701221
+        }
+       },
+       {
+        "row_id": "epo-any2full",
+        "label": "EPO + Any2Full",
+        "metrics": {
+         "P": 5.370662538375452,
+         "ST_m": 0.18165823469542514,
+         "R_deg": 1.2595882885005107,
+         "SA_T_m": 0.062001412406915576
+        }
+       },
+       {
+        "row_id": "native",
+        "label": "Native",
+        "metrics": {
+         "P": 0.17909810814917446,
+         "ST_m": 0.08535024951669554,
+         "R_deg": 0.49571864288351514,
+         "SA_T_m": 0.05070220466259549
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "cell_id": "map-test-new",
+    "backbone": "map",
+    "dataset": "TUM RGB-D",
+    "split": "TEST_NEW",
+    "windows": 247,
+    "paired_scored": 247,
+    "panels": [
+     {
+      "panel_id": "cvd",
+      "rows": [
+       {
+        "row_id": "nr",
+        "label": "NativeRefine",
+        "metrics": {
+         "P": 0.0785155198768904,
+         "ST_m": 0.02188849717431072,
+         "R_deg": 0.7538163301618322,
+         "SA_T_m": 0.011995639891751581
+        }
+       },
+       {
+        "row_id": "megasam-cvd",
+        "label": "MegaSaM depth stage (CVD)",
+        "metrics": {
+         "P": 0.08720500423562931,
+         "ST_m": 0.03052440012995412,
+         "R_deg": 0.9795666475174531,
+         "SA_T_m": 0.02062855824977853
+        }
+       }
+      ]
+     },
+     {
+      "panel_id": "pyarba",
+      "rows": [
+       {
+        "row_id": "nr",
+        "label": "NativeRefine",
+        "metrics": {
+         "P": 0.07851551987689039,
+         "ST_m": 0.02188849717431072,
+         "R_deg": 0.7538163301618324,
+         "SA_T_m": 0.01199563989175158
+        }
+       },
+       {
+        "row_id": "pyarba",
+        "label": "pyARBA",
+        "metrics": {
+         "P": 0.08046434972815006,
+         "ST_m": 0.02150356525360301,
+         "R_deg": 0.6355888919821544,
+         "SA_T_m": 0.010307216421674127
+        }
+       }
+      ]
+     },
+     {
+      "panel_id": "epo",
+      "rows": [
+       {
+        "row_id": "nr",
+        "label": "NativeRefine",
+        "metrics": {
+         "P": 0.07851551987689039,
+         "ST_m": 0.02188849717431072,
+         "R_deg": 0.7538163301618324,
+         "SA_T_m": 0.01199563989175158
+        }
+       },
+       {
+        "row_id": "epo-any2full",
+        "label": "EPO + Any2Full",
+        "metrics": {
+         "P": 0.6558068665165878,
+         "ST_m": 0.026064724540196878,
+         "R_deg": 0.841610470332888,
+         "SA_T_m": 0.014846812361233645
+        }
+       },
+       {
+        "row_id": "native",
+        "label": "Native",
+        "metrics": {
+         "P": 0.07980352377197501,
+         "ST_m": 0.030530158830167086,
+         "R_deg": 0.9795666475174531,
+         "SA_T_m": 0.020628558249778533
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "cell_id": "pi3x-dev",
+    "backbone": "pi3x",
+    "dataset": "TartanAir-v1",
+    "split": "DEV",
+    "windows": 256,
+    "paired_scored": 256,
+    "panels": [
+     {
+      "panel_id": "cvd",
+      "rows": [
+       {
+        "row_id": "nr",
+        "label": "NativeRefine",
+        "metrics": {
+         "P": 0.17373962776412066,
+         "ST_m": 0.013996099402015726,
+         "R_deg": 0.06418443517581392,
+         "SA_T_m": 0.003185156294499096
+        }
+       },
+       {
+        "row_id": "megasam-cvd",
+        "label": "MegaSaM depth stage (CVD)",
+        "metrics": {
+         "P": 0.19947184847520766,
+         "ST_m": 0.020628219526211675,
+         "R_deg": 0.15759467803207242,
+         "SA_T_m": 0.014869243505949425
+        }
+       }
+      ]
+     },
+     {
+      "panel_id": "pyarba",
+      "rows": [
+       {
+        "row_id": "nr",
+        "label": "NativeRefine",
+        "metrics": {
+         "P": 0.1737396277641207,
+         "ST_m": 0.013996099402015742,
+         "R_deg": 0.0641844351758139,
+         "SA_T_m": 0.003185156294499098
+        }
+       },
+       {
+        "row_id": "pyarba",
+        "label": "pyARBA",
+        "metrics": {
+         "P": 0.17472575436133145,
+         "ST_m": 0.01883460753624815,
+         "R_deg": 0.0206303208325955,
+         "SA_T_m": 0.0016082539651668453
+        }
+       }
+      ]
+     },
+     {
+      "panel_id": "epo",
+      "rows": [
+       {
+        "row_id": "nr",
+        "label": "NativeRefine",
+        "metrics": {
+         "P": 0.1737396277641207,
+         "ST_m": 0.013996099402015742,
+         "R_deg": 0.0641844351758139,
+         "SA_T_m": 0.003185156294499098
+        }
+       },
+       {
+        "row_id": "epo-any2full",
+        "label": "EPO + Any2Full",
+        "metrics": {
+         "P": 16.828669657025433,
+         "ST_m": 0.0572247468635258,
+         "R_deg": 0.1616079404277467,
+         "SA_T_m": 0.009794321516989911
+        }
+       },
+       {
+        "row_id": "native",
+        "label": "Native",
+        "metrics": {
+         "P": 0.1750358489666429,
+         "ST_m": 0.025527517210358987,
+         "R_deg": 0.1575946780320724,
+         "SA_T_m": 0.014869243505949424
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "cell_id": "pi3x-cal",
+    "backbone": "pi3x",
+    "dataset": "TartanAir-v1",
+    "split": "CAL",
+    "windows": 64,
+    "paired_scored": 64,
+    "panels": [
+     {
+      "panel_id": "cvd",
+      "rows": [
+       {
+        "row_id": "nr",
+        "label": "NativeRefine",
+        "metrics": {
+         "P": 0.07002324773496511,
+         "ST_m": 0.027895566607563437,
+         "R_deg": 0.14922563559847507,
+         "SA_T_m": 0.011462396405853684
+        }
+       },
+       {
+        "row_id": "megasam-cvd",
+        "label": "MegaSaM depth stage (CVD)",
+        "metrics": {
+         "P": 0.11094919564162668,
+         "ST_m": 0.03986317159422943,
+         "R_deg": 0.16889314637054115,
+         "SA_T_m": 0.021699947666076472
+        }
+       }
+      ]
+     },
+     {
+      "panel_id": "pyarba",
+      "rows": [
+       {
+        "row_id": "nr",
+        "label": "NativeRefine",
+        "metrics": {
+         "P": 0.07002324773496511,
+         "ST_m": 0.02789556660756343,
+         "R_deg": 0.14922563559847507,
+         "SA_T_m": 0.011462396405853682
+        }
+       },
+       {
+        "row_id": "pyarba",
+        "label": "pyARBA",
+        "metrics": {
+         "P": 0.07054086007205176,
+         "ST_m": 0.033693987923720255,
+         "R_deg": 0.122058940973019,
+         "SA_T_m": 0.010934727045828173
+        }
+       }
+      ]
+     },
+     {
+      "panel_id": "epo",
+      "rows": [
+       {
+        "row_id": "nr",
+        "label": "NativeRefine",
+        "metrics": {
+         "P": 0.07002324773496511,
+         "ST_m": 0.02789556660756343,
+         "R_deg": 0.14922563559847507,
+         "SA_T_m": 0.011462396405853682
+        }
+       },
+       {
+        "row_id": "epo-any2full",
+        "label": "EPO + Any2Full",
+        "metrics": {
+         "P": 6.004119503898191,
+         "ST_m": 0.14998875526755112,
+         "R_deg": 0.8829417908455596,
+         "SA_T_m": 0.04549276389301338
+        }
+       },
+       {
+        "row_id": "native",
+        "label": "Native",
+        "metrics": {
+         "P": 0.07066367847461733,
+         "ST_m": 0.03118579774488691,
+         "R_deg": 0.16889314637054118,
+         "SA_T_m": 0.021699947666076476
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "cell_id": "pi3x-test-new",
+    "backbone": "pi3x",
+    "dataset": "TUM RGB-D",
+    "split": "TEST_NEW",
+    "windows": 247,
+    "paired_scored": 247,
+    "panels": [
+     {
+      "panel_id": "cvd",
+      "rows": [
+       {
+        "row_id": "nr",
+        "label": "NativeRefine",
+        "metrics": {
+         "P": 0.04395581906126269,
+         "ST_m": 0.013825852232501906,
+         "R_deg": 0.5168993130915804,
+         "SA_T_m": 0.009210294135327202
+        }
+       },
+       {
+        "row_id": "megasam-cvd",
+        "label": "MegaSaM depth stage (CVD)",
+        "metrics": {
+         "P": 0.05068164602486288,
+         "ST_m": 0.016720811896151253,
+         "R_deg": 0.47913768806666024,
+         "SA_T_m": 0.01113699079648021
+        }
+       }
+      ]
+     },
+     {
+      "panel_id": "pyarba",
+      "rows": [
+       {
+        "row_id": "nr",
+        "label": "NativeRefine",
+        "metrics": {
+         "P": 0.04395581906126269,
+         "ST_m": 0.013825852232501906,
+         "R_deg": 0.5168993130915803,
+         "SA_T_m": 0.009210294135327202
+        }
+       },
+       {
+        "row_id": "pyarba",
+        "label": "pyARBA",
+        "metrics": {
+         "P": 0.04545259441090861,
+         "ST_m": 0.015951329093440207,
+         "R_deg": 0.6216644883126107,
+         "SA_T_m": 0.009793952273146148
+        }
+       }
+      ]
+     },
+     {
+      "panel_id": "epo",
+      "rows": [
+       {
+        "row_id": "nr",
+        "label": "NativeRefine",
+        "metrics": {
+         "P": 0.04395581906126269,
+         "ST_m": 0.013825852232501906,
+         "R_deg": 0.5168993130915803,
+         "SA_T_m": 0.009210294135327202
+        }
+       },
+       {
+        "row_id": "epo-any2full",
+        "label": "EPO + Any2Full",
+        "metrics": {
+         "P": 1.3796009409342571,
+         "ST_m": 0.02393658136379699,
+         "R_deg": 0.758487313638541,
+         "SA_T_m": 0.010703159536231315
+        }
+       },
+       {
+        "row_id": "native",
+        "label": "Native",
+        "metrics": {
+         "P": 0.044556549725327105,
+         "ST_m": 0.016967538023456047,
+         "R_deg": 0.47913768806666013,
+         "SA_T_m": 0.01113699079648021
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "systems": {
+  "note": "RGB-only systems on the original target views, compared with the RGB-only VGGT and DA3 rows of NativeRefine. In each cell, n of population windows have a complete output from the method, and all three rows are equal physical-group means on those n windows. Cells with n = 0 have no rows.",
+  "tables": [
+   {
+    "id": "cut3r",
+    "method": "CUT3R",
+    "cells": [
+     {
+      "dataset": "nuScenes",
+      "split": "CAL",
+      "population": 15,
+      "n": 0,
+      "rows": []
+     },
+     {
+      "dataset": "nuScenes",
+      "split": "DEV",
+      "population": 18,
+      "n": 0,
+      "rows": []
+     },
+     {
+      "dataset": "TartanAir-v1",
+      "split": "CAL",
+      "population": 64,
+      "n": 63,
+      "rows": [
+       {
+        "label": "CUT3R",
+        "metrics": {
+         "P": 0.14681395045186435,
+         "ST_m": 0.05342295841469015,
+         "R_deg": 0.36838126111534775,
+         "SA_T_m": 0.038809690976947746
+        }
+       },
+       {
+        "label": "VGGT + NativeRefine",
+        "metrics": {
+         "P": 0.2165243954327013,
+         "ST_m": 0.10576794428769475,
+         "R_deg": 0.4182739074993368,
+         "SA_T_m": 0.058698663263078224
+        }
+       },
+       {
+        "label": "DA3 + NativeRefine",
+        "metrics": {
+         "P": 0.10203865846975495,
+         "ST_m": 0.02126034340057241,
+         "R_deg": 0.12709304501851437,
+         "SA_T_m": 0.009008644105301323
+        }
+       }
+      ]
+     },
+     {
+      "dataset": "TartanAir-v1",
+      "split": "DEV",
+      "population": 256,
+      "n": 249,
+      "rows": [
+       {
+        "label": "CUT3R",
+        "metrics": {
+         "P": 0.2827359675458332,
+         "ST_m": 0.03497664083219777,
+         "R_deg": 0.30986143050820397,
+         "SA_T_m": 0.025228789615252066
+        }
+       },
+       {
+        "label": "VGGT + NativeRefine",
+        "metrics": {
+         "P": 0.309987345468037,
+         "ST_m": 0.08698330138191893,
+         "R_deg": 0.4240019463902371,
+         "SA_T_m": 0.053128414139634046
+        }
+       },
+       {
+        "label": "DA3 + NativeRefine",
+        "metrics": {
+         "P": 0.21605597676862365,
+         "ST_m": 0.009419772240929228,
+         "R_deg": 0.04347643320816329,
+         "SA_T_m": 0.002217861975857398
+        }
+       }
+      ]
+     },
+     {
+      "dataset": "TUM RGB-D",
+      "split": "TEST_NEW",
+      "population": 15,
+      "n": 15,
+      "rows": [
+       {
+        "label": "CUT3R",
+        "metrics": {
+         "P": 0.09691638913545358,
+         "ST_m": 0.05799426720797761,
+         "R_deg": 1.0564871862871592,
+         "SA_T_m": 0.04847217197145696
+        }
+       },
+       {
+        "label": "VGGT + NativeRefine",
+        "metrics": {
+         "P": 0.10303220675348383,
+         "ST_m": 0.09697477711911912,
+         "R_deg": 0.976513328285637,
+         "SA_T_m": 0.04649590991116508
+        }
+       },
+       {
+        "label": "DA3 + NativeRefine",
+        "metrics": {
+         "P": 0.057387652545637054,
+         "ST_m": 0.04099749544698801,
+         "R_deg": 0.6644515962161439,
+         "SA_T_m": 0.029167899841826564
+        }
+       }
+      ]
+     },
+     {
+      "dataset": "TUM RGB-D",
+      "split": "TEST_NEW",
+      "population": 155,
+      "n": 155,
+      "rows": [
+       {
+        "label": "CUT3R",
+        "metrics": {
+         "P": 0.059781876324014105,
+         "ST_m": 0.012701459477064357,
+         "R_deg": 0.4959497295323989,
+         "SA_T_m": 0.010604533681002976
+        }
+       },
+       {
+        "label": "VGGT + NativeRefine",
+        "metrics": {
+         "P": 0.0871437889599105,
+         "ST_m": 0.012605567678255124,
+         "R_deg": 0.48035883633068654,
+         "SA_T_m": 0.009871469491727547
+        }
+       },
+       {
+        "label": "DA3 + NativeRefine",
+        "metrics": {
+         "P": 0.040982394864267524,
+         "ST_m": 0.00858892720746145,
+         "R_deg": 0.4169955678117212,
+         "SA_T_m": 0.006721909560076139
+        }
+       }
+      ]
+     },
+     {
+      "dataset": "TUM RGB-D",
+      "split": "TEST_NEW",
+      "population": 77,
+      "n": 77,
+      "rows": [
+       {
+        "label": "CUT3R",
+        "metrics": {
+         "P": 0.3018220584113885,
+         "ST_m": 0.07786475886677459,
+         "R_deg": 1.6189054773276161,
+         "SA_T_m": 0.01245115036244514
+        }
+       },
+       {
+        "label": "VGGT + NativeRefine",
+        "metrics": {
+         "P": 0.22885707417885415,
+         "ST_m": 0.032630327585343115,
+         "R_deg": 0.8403833813754781,
+         "SA_T_m": 0.008145474771170256
+        }
+       },
+       {
+        "label": "DA3 + NativeRefine",
+        "metrics": {
+         "P": 0.20097122823704497,
+         "ST_m": 0.03104355118155147,
+         "R_deg": 0.6632039365835354,
+         "SA_T_m": 0.006326581223521902
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "cut3r_global_alignment",
+    "method": "CUT3R (global alignment)",
+    "cells": [
+     {
+      "dataset": "nuScenes",
+      "split": "CAL",
+      "population": 15,
+      "n": 0,
+      "rows": []
+     },
+     {
+      "dataset": "nuScenes",
+      "split": "DEV",
+      "population": 18,
+      "n": 0,
+      "rows": []
+     },
+     {
+      "dataset": "TartanAir-v1",
+      "split": "CAL",
+      "population": 64,
+      "n": 64,
+      "rows": [
+       {
+        "label": "CUT3R (global alignment)",
+        "metrics": {
+         "P": 0.1552524726062557,
+         "ST_m": 0.10718427022592286,
+         "R_deg": 0.8532810013662776,
+         "SA_T_m": 0.07090728204265288
+        }
+       },
+       {
+        "label": "VGGT + NativeRefine",
+        "metrics": {
+         "P": 0.2189877713452119,
+         "ST_m": 0.10647106671582368,
+         "R_deg": 0.42259620554727323,
+         "SA_T_m": 0.058756085405753375
+        }
+       },
+       {
+        "label": "DA3 + NativeRefine",
+        "metrics": {
+         "P": 0.10583672383699332,
+         "ST_m": 0.021489467550166844,
+         "R_deg": 0.12766207910798935,
+         "SA_T_m": 0.009282131928590103
+        }
+       }
+      ]
+     },
+     {
+      "dataset": "TartanAir-v1",
+      "split": "DEV",
+      "population": 256,
+      "n": 256,
+      "rows": [
+       {
+        "label": "CUT3R (global alignment)",
+        "metrics": {
+         "P": 0.2902724954783471,
+         "ST_m": 0.0936610215821481,
+         "R_deg": 0.6404526690452292,
+         "SA_T_m": 0.0509212611309712
+        }
+       },
+       {
+        "label": "VGGT + NativeRefine",
+        "metrics": {
+         "P": 0.3118750389843072,
+         "ST_m": 0.08791785488397498,
+         "R_deg": 0.4215996957235245,
+         "SA_T_m": 0.052851715886648234
+        }
+       },
+       {
+        "label": "DA3 + NativeRefine",
+        "metrics": {
+         "P": 0.21860351802154,
+         "ST_m": 0.009458453579351036,
+         "R_deg": 0.04423807748237475,
+         "SA_T_m": 0.0022606382921769104
+        }
+       }
+      ]
+     },
+     {
+      "dataset": "TUM RGB-D",
+      "split": "TEST_NEW",
+      "population": 15,
+      "n": 15,
+      "rows": [
+       {
+        "label": "CUT3R (global alignment)",
+        "metrics": {
+         "P": 0.10378970722241752,
+         "ST_m": 0.11798316786819453,
+         "R_deg": 1.358292993615405,
+         "SA_T_m": 0.07581074144191945
+        }
+       },
+       {
+        "label": "VGGT + NativeRefine",
+        "metrics": {
+         "P": 0.10303220675348383,
+         "ST_m": 0.09697477711911912,
+         "R_deg": 0.976513328285637,
+         "SA_T_m": 0.04649590991116508
+        }
+       },
+       {
+        "label": "DA3 + NativeRefine",
+        "metrics": {
+         "P": 0.057387652545637054,
+         "ST_m": 0.04099749544698801,
+         "R_deg": 0.6644515962161439,
+         "SA_T_m": 0.029167899841826564
+        }
+       }
+      ]
+     },
+     {
+      "dataset": "TUM RGB-D",
+      "split": "TEST_NEW",
+      "population": 155,
+      "n": 155,
+      "rows": [
+       {
+        "label": "CUT3R (global alignment)",
+        "metrics": {
+         "P": 0.06098712134653813,
+         "ST_m": 0.029195419662755986,
+         "R_deg": 0.7363834914595676,
+         "SA_T_m": 0.021491287632608196
+        }
+       },
+       {
+        "label": "VGGT + NativeRefine",
+        "metrics": {
+         "P": 0.0871437889599105,
+         "ST_m": 0.012605567678255124,
+         "R_deg": 0.48035883633068654,
+         "SA_T_m": 0.009871469491727547
+        }
+       },
+       {
+        "label": "DA3 + NativeRefine",
+        "metrics": {
+         "P": 0.040982394864267524,
+         "ST_m": 0.00858892720746145,
+         "R_deg": 0.4169955678117212,
+         "SA_T_m": 0.006721909560076139
+        }
+       }
+      ]
+     },
+     {
+      "dataset": "TUM RGB-D",
+      "split": "TEST_NEW",
+      "population": 77,
+      "n": 77,
+      "rows": [
+       {
+        "label": "CUT3R (global alignment)",
+        "metrics": {
+         "P": 0.31007434594217687,
+         "ST_m": 0.1265583911568897,
+         "R_deg": 2.6866016823897794,
+         "SA_T_m": 0.046841169347072116
+        }
+       },
+       {
+        "label": "VGGT + NativeRefine",
+        "metrics": {
+         "P": 0.22885707417885415,
+         "ST_m": 0.032630327585343115,
+         "R_deg": 0.8403833813754781,
+         "SA_T_m": 0.008145474771170256
+        }
+       },
+       {
+        "label": "DA3 + NativeRefine",
+        "metrics": {
+         "P": 0.20097122823704497,
+         "ST_m": 0.03104355118155147,
+         "R_deg": 0.6632039365835354,
+         "SA_T_m": 0.006326581223521902
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "monst3r",
+    "method": "MonST3R",
+    "cells": [
+     {
+      "dataset": "nuScenes",
+      "split": "CAL",
+      "population": 15,
+      "n": 0,
+      "rows": []
+     },
+     {
+      "dataset": "nuScenes",
+      "split": "DEV",
+      "population": 18,
+      "n": 0,
+      "rows": []
+     },
+     {
+      "dataset": "TartanAir-v1",
+      "split": "CAL",
+      "population": 64,
+      "n": 64,
+      "rows": [
+       {
+        "label": "MonST3R",
+        "metrics": {
+         "P": 0.24572482834154863,
+         "ST_m": 0.062230816124503596,
+         "R_deg": 0.3673340692197584,
+         "SA_T_m": 0.03485253235685258
+        }
+       },
+       {
+        "label": "VGGT + NativeRefine",
+        "metrics": {
+         "P": 0.2189877713452119,
+         "ST_m": 0.10647106671582368,
+         "R_deg": 0.42259620554727323,
+         "SA_T_m": 0.058756085405753375
+        }
+       },
+       {
+        "label": "DA3 + NativeRefine",
+        "metrics": {
+         "P": 0.10583672383699332,
+         "ST_m": 0.021489467550166844,
+         "R_deg": 0.12766207910798935,
+         "SA_T_m": 0.009282131928590103
+        }
+       }
+      ]
+     },
+     {
+      "dataset": "TartanAir-v1",
+      "split": "DEV",
+      "population": 256,
+      "n": 256,
+      "rows": [
+       {
+        "label": "MonST3R",
+        "metrics": {
+         "P": 0.3206877082757531,
+         "ST_m": 0.02079488881305638,
+         "R_deg": 0.17483178456752396,
+         "SA_T_m": 0.012469430281331491
+        }
+       },
+       {
+        "label": "VGGT + NativeRefine",
+        "metrics": {
+         "P": 0.3118750389843072,
+         "ST_m": 0.08791785488397498,
+         "R_deg": 0.4215996957235245,
+         "SA_T_m": 0.052851715886648234
+        }
+       },
+       {
+        "label": "DA3 + NativeRefine",
+        "metrics": {
+         "P": 0.21860351802154,
+         "ST_m": 0.009458453579351036,
+         "R_deg": 0.04423807748237475,
+         "SA_T_m": 0.0022606382921769104
+        }
+       }
+      ]
+     },
+     {
+      "dataset": "TUM RGB-D",
+      "split": "TEST_NEW",
+      "population": 15,
+      "n": 15,
+      "rows": [
+       {
+        "label": "MonST3R",
+        "metrics": {
+         "P": 0.21359071401747814,
+         "ST_m": 0.08145057295201188,
+         "R_deg": 1.5041080603971284,
+         "SA_T_m": 0.053077093208371944
+        }
+       },
+       {
+        "label": "VGGT + NativeRefine",
+        "metrics": {
+         "P": 0.10303220675348383,
+         "ST_m": 0.09697477711911912,
+         "R_deg": 0.976513328285637,
+         "SA_T_m": 0.04649590991116508
+        }
+       },
+       {
+        "label": "DA3 + NativeRefine",
+        "metrics": {
+         "P": 0.057387652545637054,
+         "ST_m": 0.04099749544698801,
+         "R_deg": 0.6644515962161439,
+         "SA_T_m": 0.029167899841826564
+        }
+       }
+      ]
+     },
+     {
+      "dataset": "TUM RGB-D",
+      "split": "TEST_NEW",
+      "population": 155,
+      "n": 155,
+      "rows": [
+       {
+        "label": "MonST3R",
+        "metrics": {
+         "P": 0.06032458389611215,
+         "ST_m": 0.011501260647240353,
+         "R_deg": 0.5891629374998577,
+         "SA_T_m": 0.008319038871788148
+        }
+       },
+       {
+        "label": "VGGT + NativeRefine",
+        "metrics": {
+         "P": 0.0871437889599105,
+         "ST_m": 0.012605567678255124,
+         "R_deg": 0.48035883633068654,
+         "SA_T_m": 0.009871469491727547
+        }
+       },
+       {
+        "label": "DA3 + NativeRefine",
+        "metrics": {
+         "P": 0.040982394864267524,
+         "ST_m": 0.00858892720746145,
+         "R_deg": 0.4169955678117212,
+         "SA_T_m": 0.006721909560076139
+        }
+       }
+      ]
+     },
+     {
+      "dataset": "TUM RGB-D",
+      "split": "TEST_NEW",
+      "population": 77,
+      "n": 76,
+      "rows": [
+       {
+        "label": "MonST3R",
+        "metrics": {
+         "P": 0.28566102146549666,
+         "ST_m": 0.053917521480995455,
+         "R_deg": 2.7354418424375573,
+         "SA_T_m": 0.02953902935826013
+        }
+       },
+       {
+        "label": "VGGT + NativeRefine",
+        "metrics": {
+         "P": 0.21989666071936248,
+         "ST_m": 0.02916518998920395,
+         "R_deg": 0.8296402026390224,
+         "SA_T_m": 0.008181034116304038
+        }
+       },
+       {
+        "label": "DA3 + NativeRefine",
+        "metrics": {
+         "P": 0.1996412902189552,
+         "ST_m": 0.03069902583107742,
+         "R_deg": 0.6610175670565773,
+         "SA_T_m": 0.006328776649261213
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "test3r",
+    "method": "Test3R",
+    "cells": [
+     {
+      "dataset": "nuScenes",
+      "split": "CAL",
+      "population": 15,
+      "n": 0,
+      "rows": []
+     },
+     {
+      "dataset": "nuScenes",
+      "split": "DEV",
+      "population": 18,
+      "n": 0,
+      "rows": []
+     },
+     {
+      "dataset": "TartanAir-v1",
+      "split": "CAL",
+      "population": 64,
+      "n": 64,
+      "rows": [
+       {
+        "label": "Test3R",
+        "metrics": {
+         "P": 0.5443970991976534,
+         "ST_m": 0.5158401308470257,
+         "R_deg": 2.660352022553515,
+         "SA_T_m": 0.21901097969419508
+        }
+       },
+       {
+        "label": "VGGT + NativeRefine",
+        "metrics": {
+         "P": 0.2189877713452119,
+         "ST_m": 0.10647106671582368,
+         "R_deg": 0.42259620554727323,
+         "SA_T_m": 0.058756085405753375
+        }
+       },
+       {
+        "label": "DA3 + NativeRefine",
+        "metrics": {
+         "P": 0.10583672383699332,
+         "ST_m": 0.021489467550166844,
+         "R_deg": 0.12766207910798935,
+         "SA_T_m": 0.009282131928590103
+        }
+       }
+      ]
+     },
+     {
+      "dataset": "TartanAir-v1",
+      "split": "DEV",
+      "population": 256,
+      "n": 256,
+      "rows": [
+       {
+        "label": "Test3R",
+        "metrics": {
+         "P": 0.5115768709873374,
+         "ST_m": 0.20781798821008823,
+         "R_deg": 1.451282477302778,
+         "SA_T_m": 0.12255429585208011
+        }
+       },
+       {
+        "label": "VGGT + NativeRefine",
+        "metrics": {
+         "P": 0.3118750389843072,
+         "ST_m": 0.08791785488397498,
+         "R_deg": 0.4215996957235245,
+         "SA_T_m": 0.052851715886648234
+        }
+       },
+       {
+        "label": "DA3 + NativeRefine",
+        "metrics": {
+         "P": 0.21860351802154,
+         "ST_m": 0.009458453579351036,
+         "R_deg": 0.04423807748237475,
+         "SA_T_m": 0.0022606382921769104
+        }
+       }
+      ]
+     },
+     {
+      "dataset": "TUM RGB-D",
+      "split": "TEST_NEW",
+      "population": 15,
+      "n": 15,
+      "rows": [
+       {
+        "label": "Test3R",
+        "metrics": {
+         "P": 0.09337335449087251,
+         "ST_m": 0.08795471072390192,
+         "R_deg": 1.0196120416190289,
+         "SA_T_m": 0.0511046133893091
+        }
+       },
+       {
+        "label": "VGGT + NativeRefine",
+        "metrics": {
+         "P": 0.10303220675348383,
+         "ST_m": 0.09697477711911912,
+         "R_deg": 0.976513328285637,
+         "SA_T_m": 0.04649590991116508
+        }
+       },
+       {
+        "label": "DA3 + NativeRefine",
+        "metrics": {
+         "P": 0.057387652545637054,
+         "ST_m": 0.04099749544698801,
+         "R_deg": 0.6644515962161439,
+         "SA_T_m": 0.029167899841826564
+        }
+       }
+      ]
+     },
+     {
+      "dataset": "TUM RGB-D",
+      "split": "TEST_NEW",
+      "population": 155,
+      "n": 155,
+      "rows": [
+       {
+        "label": "Test3R",
+        "metrics": {
+         "P": 0.07412592808807376,
+         "ST_m": 0.022900023475531994,
+         "R_deg": 0.665450351582273,
+         "SA_T_m": 0.01963131746639966
+        }
+       },
+       {
+        "label": "VGGT + NativeRefine",
+        "metrics": {
+         "P": 0.0871437889599105,
+         "ST_m": 0.012605567678255124,
+         "R_deg": 0.48035883633068654,
+         "SA_T_m": 0.009871469491727547
+        }
+       },
+       {
+        "label": "DA3 + NativeRefine",
+        "metrics": {
+         "P": 0.040982394864267524,
+         "ST_m": 0.00858892720746145,
+         "R_deg": 0.4169955678117212,
+         "SA_T_m": 0.006721909560076139
+        }
+       }
+      ]
+     },
+     {
+      "dataset": "TUM RGB-D",
+      "split": "TEST_NEW",
+      "population": 77,
+      "n": 77,
+      "rows": [
+       {
+        "label": "Test3R",
+        "metrics": {
+         "P": 0.3924190250539858,
+         "ST_m": 0.1063804784315004,
+         "R_deg": 2.3327324160690974,
+         "SA_T_m": 0.030781643935335043
+        }
+       },
+       {
+        "label": "VGGT + NativeRefine",
+        "metrics": {
+         "P": 0.22885707417885415,
+         "ST_m": 0.032630327585343115,
+         "R_deg": 0.8403833813754781,
+         "SA_T_m": 0.008145474771170256
+        }
+       },
+       {
+        "label": "DA3 + NativeRefine",
+        "metrics": {
+         "P": 0.20097122823704497,
+         "ST_m": 0.03104355118155147,
+         "R_deg": 0.6632039365835354,
+         "SA_T_m": 0.006326581223521902
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "megasam_full",
+    "method": "MegaSaM (full)",
+    "cells": [
+     {
+      "dataset": "nuScenes",
+      "split": "CAL",
+      "population": 15,
+      "n": 0,
+      "rows": []
+     },
+     {
+      "dataset": "nuScenes",
+      "split": "DEV",
+      "population": 18,
+      "n": 0,
+      "rows": []
+     },
+     {
+      "dataset": "TartanAir-v1",
+      "split": "CAL",
+      "population": 64,
+      "n": 64,
+      "rows": [
+       {
+        "label": "MegaSaM (full)",
+        "metrics": {
+         "P": 1.4718237225912416,
+         "ST_m": 0.69855723449353,
+         "R_deg": 1.6564818939070647,
+         "SA_T_m": 0.15400876176591904
+        }
+       },
+       {
+        "label": "VGGT + NativeRefine",
+        "metrics": {
+         "P": 0.2189877713452119,
+         "ST_m": 0.10647106671582368,
+         "R_deg": 0.42259620554727323,
+         "SA_T_m": 0.058756085405753375
+        }
+       },
+       {
+        "label": "DA3 + NativeRefine",
+        "metrics": {
+         "P": 0.10583672383699332,
+         "ST_m": 0.021489467550166844,
+         "R_deg": 0.12766207910798935,
+         "SA_T_m": 0.009282131928590103
+        }
+       }
+      ]
+     },
+     {
+      "dataset": "TartanAir-v1",
+      "split": "DEV",
+      "population": 256,
+      "n": 256,
+      "rows": [
+       {
+        "label": "MegaSaM (full)",
+        "metrics": {
+         "P": 45.60797898200708,
+         "ST_m": 86.93426529885903,
+         "R_deg": 1.7485942715716978,
+         "SA_T_m": 0.10523902750497419
+        }
+       },
+       {
+        "label": "VGGT + NativeRefine",
+        "metrics": {
+         "P": 0.3118750389843072,
+         "ST_m": 0.08791785488397498,
+         "R_deg": 0.4215996957235245,
+         "SA_T_m": 0.052851715886648234
+        }
+       },
+       {
+        "label": "DA3 + NativeRefine",
+        "metrics": {
+         "P": 0.21860351802154,
+         "ST_m": 0.009458453579351036,
+         "R_deg": 0.04423807748237475,
+         "SA_T_m": 0.0022606382921769104
+        }
+       }
+      ]
+     },
+     {
+      "dataset": "TUM RGB-D",
+      "split": "TEST_NEW",
+      "population": 15,
+      "n": 15,
+      "rows": [
+       {
+        "label": "MegaSaM (full)",
+        "metrics": {
+         "P": 0.16329312839258364,
+         "ST_m": 0.17985232917279312,
+         "R_deg": 3.874958204787691,
+         "SA_T_m": 0.0801841686395756
+        }
+       },
+       {
+        "label": "VGGT + NativeRefine",
+        "metrics": {
+         "P": 0.10303220675348383,
+         "ST_m": 0.09697477711911912,
+         "R_deg": 0.976513328285637,
+         "SA_T_m": 0.04649590991116508
+        }
+       },
+       {
+        "label": "DA3 + NativeRefine",
+        "metrics": {
+         "P": 0.057387652545637054,
+         "ST_m": 0.04099749544698801,
+         "R_deg": 0.6644515962161439,
+         "SA_T_m": 0.029167899841826564
+        }
+       }
+      ]
+     },
+     {
+      "dataset": "TUM RGB-D",
+      "split": "TEST_NEW",
+      "population": 155,
+      "n": 155,
+      "rows": [
+       {
+        "label": "MegaSaM (full)",
+        "metrics": {
+         "P": 697.0034502944801,
+         "ST_m": 82.77631119986266,
+         "R_deg": 1.4446402085594352,
+         "SA_T_m": 0.018031647047011826
+        }
+       },
+       {
+        "label": "VGGT + NativeRefine",
+        "metrics": {
+         "P": 0.0871437889599105,
+         "ST_m": 0.012605567678255124,
+         "R_deg": 0.48035883633068654,
+         "SA_T_m": 0.009871469491727547
+        }
+       },
+       {
+        "label": "DA3 + NativeRefine",
+        "metrics": {
+         "P": 0.040982394864267524,
+         "ST_m": 0.00858892720746145,
+         "R_deg": 0.4169955678117212,
+         "SA_T_m": 0.006721909560076139
+        }
+       }
+      ]
+     },
+     {
+      "dataset": "TUM RGB-D",
+      "split": "TEST_NEW",
+      "population": 77,
+      "n": 77,
+      "rows": [
+       {
+        "label": "MegaSaM (full)",
+        "metrics": {
+         "P": 2.214261595742923,
+         "ST_m": 0.6635887053945698,
+         "R_deg": 5.566175511148684,
+         "SA_T_m": 0.04588363107597168
+        }
+       },
+       {
+        "label": "VGGT + NativeRefine",
+        "metrics": {
+         "P": 0.22885707417885415,
+         "ST_m": 0.032630327585343115,
+         "R_deg": 0.8403833813754781,
+         "SA_T_m": 0.008145474771170256
+        }
+       },
+       {
+        "label": "DA3 + NativeRefine",
+        "metrics": {
+         "P": 0.20097122823704497,
+         "ST_m": 0.03104355118155147,
+         "R_deg": 0.6632039365835354,
+         "SA_T_m": 0.006326581223521902
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "ggpt",
+    "method": "GGPT",
+    "cells": [
+     {
+      "dataset": "nuScenes",
+      "split": "CAL",
+      "population": 15,
+      "n": 14,
+      "rows": [
+       {
+        "label": "GGPT",
+        "metrics": {
+         "P": 0.21085763204549895,
+         "ST_m": 0.5486777859985776,
+         "R_deg": 1.5236569329970573,
+         "SA_T_m": 0.19028393050997183
+        }
+       },
+       {
+        "label": "VGGT + NativeRefine",
+        "metrics": {
+         "P": 0.14852524459578959,
+         "ST_m": 0.19352557362617773,
+         "R_deg": 1.6442817246539285,
+         "SA_T_m": 0.14719210939091967
+        }
+       },
+       {
+        "label": "DA3 + NativeRefine",
+        "metrics": {
+         "P": 0.1424463702030945,
+         "ST_m": 0.2510103746915213,
+         "R_deg": 3.2433129142908346,
+         "SA_T_m": 0.18645726989069822
+        }
+       }
+      ]
+     },
+     {
+      "dataset": "nuScenes",
+      "split": "DEV",
+      "population": 18,
+      "n": 17,
+      "rows": [
+       {
+        "label": "GGPT",
+        "metrics": {
+         "P": 0.09749678798028351,
+         "ST_m": 0.8729131424880768,
+         "R_deg": 1.181285683293843,
+         "SA_T_m": 0.375421422089327
+        }
+       },
+       {
+        "label": "VGGT + NativeRefine",
+        "metrics": {
+         "P": 0.10955548282898915,
+         "ST_m": 0.49159047676920525,
+         "R_deg": 1.5271600379993462,
+         "SA_T_m": 0.33154093479672897
+        }
+       },
+       {
+        "label": "DA3 + NativeRefine",
+        "metrics": {
+         "P": 0.1029680902861313,
+         "ST_m": 0.4122263669140926,
+         "R_deg": 2.800321833116857,
+         "SA_T_m": 0.3287485203572306
+        }
+       }
+      ]
+     },
+     {
+      "dataset": "TartanAir-v1",
+      "split": "CAL",
+      "population": 64,
+      "n": 30,
+      "rows": [
+       {
+        "label": "GGPT",
+        "metrics": {
+         "P": 0.14888776960227934,
+         "ST_m": 0.042406424532539816,
+         "R_deg": 0.16339223664887814,
+         "SA_T_m": 0.012640154062146443
+        }
+       },
+       {
+        "label": "VGGT + NativeRefine",
+        "metrics": {
+         "P": 0.22057161129892222,
+         "ST_m": 0.10100274596597299,
+         "R_deg": 0.4242815406721352,
+         "SA_T_m": 0.05764306888463833
+        }
+       },
+       {
+        "label": "DA3 + NativeRefine",
+        "metrics": {
+         "P": 0.12537806598370857,
+         "ST_m": 0.021392729533243213,
+         "R_deg": 0.1214884125554624,
+         "SA_T_m": 0.00761282716786228
+        }
+       }
+      ]
+     },
+     {
+      "dataset": "TartanAir-v1",
+      "split": "DEV",
+      "population": 256,
+      "n": 158,
+      "rows": [
+       {
+        "label": "GGPT",
+        "metrics": {
+         "P": 0.20427472898193558,
+         "ST_m": 0.026365624257434155,
+         "R_deg": 0.028735516320475905,
+         "SA_T_m": 0.004330961335333014
+        }
+       },
+       {
+        "label": "VGGT + NativeRefine",
+        "metrics": {
+         "P": 0.2833744595592661,
+         "ST_m": 0.10020023069199942,
+         "R_deg": 0.45277962089941876,
+         "SA_T_m": 0.06355520392199514
+        }
+       },
+       {
+        "label": "DA3 + NativeRefine",
+        "metrics": {
+         "P": 0.17241741626932533,
+         "ST_m": 0.009677168420316585,
+         "R_deg": 0.04353958089130041,
+         "SA_T_m": 0.002109730973227255
+        }
+       }
+      ]
+     },
+     {
+      "dataset": "TUM RGB-D",
+      "split": "TEST_NEW",
+      "population": 15,
+      "n": 4,
+      "rows": [
+       {
+        "label": "GGPT",
+        "metrics": {
+         "P": 0.08291071418395075,
+         "ST_m": 0.02643339741945774,
+         "R_deg": 0.5348272804694205,
+         "SA_T_m": 0.0217307499523065
+        }
+       },
+       {
+        "label": "VGGT + NativeRefine",
+        "metrics": {
+         "P": 0.09214394237974265,
+         "ST_m": 0.1429939672436814,
+         "R_deg": 1.3475604909726004,
+         "SA_T_m": 0.08776501305074066
+        }
+       },
+       {
+        "label": "DA3 + NativeRefine",
+        "metrics": {
+         "P": 0.06973952030517326,
+         "ST_m": 0.057138728420790874,
+         "R_deg": 0.7658165402063427,
+         "SA_T_m": 0.02737041844047365
+        }
+       }
+      ]
+     },
+     {
+      "dataset": "TUM RGB-D",
+      "split": "TEST_NEW",
+      "population": 155,
+      "n": 120,
+      "rows": [
+       {
+        "label": "GGPT",
+        "metrics": {
+         "P": 0.0962430902092193,
+         "ST_m": 0.015976249519043823,
+         "R_deg": 0.5478234342725007,
+         "SA_T_m": 0.007624484228212785
+        }
+       },
+       {
+        "label": "VGGT + NativeRefine",
+        "metrics": {
+         "P": 0.08555185996832382,
+         "ST_m": 0.013088266820791694,
+         "R_deg": 0.4792009625491604,
+         "SA_T_m": 0.010280284013730248
+        }
+       },
+       {
+        "label": "DA3 + NativeRefine",
+        "metrics": {
+         "P": 0.04163439835800103,
+         "ST_m": 0.008694990082587055,
+         "R_deg": 0.40293091728899566,
+         "SA_T_m": 0.006961190612846376
+        }
+       }
+      ]
+     },
+     {
+      "dataset": "TUM RGB-D",
+      "split": "TEST_NEW",
+      "population": 77,
+      "n": 70,
+      "rows": [
+       {
+        "label": "GGPT",
+        "metrics": {
+         "P": 0.24257578344173134,
+         "ST_m": 0.03709129419003684,
+         "R_deg": 0.9322145475583101,
+         "SA_T_m": 0.007229265308351691
+        }
+       },
+       {
+        "label": "VGGT + NativeRefine",
+        "metrics": {
+         "P": 0.23506015428785773,
+         "ST_m": 0.03480992525373797,
+         "R_deg": 0.8784693704331835,
+         "SA_T_m": 0.008665617386057351
+        }
+       },
+       {
+        "label": "DA3 + NativeRefine",
+        "metrics": {
+         "P": 0.20793485330855666,
+         "ST_m": 0.033567370373719936,
+         "R_deg": 0.7003105917891305,
+         "SA_T_m": 0.006789396164777685
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "freegeometry",
+    "method": "FreeGeometry",
+    "cells": [
+     {
+      "dataset": "nuScenes",
+      "split": "CAL",
+      "population": 15,
+      "n": 0,
+      "rows": []
+     },
+     {
+      "dataset": "nuScenes",
+      "split": "DEV",
+      "population": 18,
+      "n": 0,
+      "rows": []
+     },
+     {
+      "dataset": "TartanAir-v1",
+      "split": "CAL",
+      "population": 64,
+      "n": 63,
+      "rows": [
+       {
+        "label": "FreeGeometry",
+        "metrics": {
+         "P": 0.20135255785147932,
+         "ST_m": 0.09404920057078027,
+         "R_deg": 0.2995474768142713,
+         "SA_T_m": 0.053879471262461814
+        }
+       },
+       {
+        "label": "VGGT + NativeRefine",
+        "metrics": {
+         "P": 0.2190293318177789,
+         "ST_m": 0.10726644537200598,
+         "R_deg": 0.4238806582635609,
+         "SA_T_m": 0.059423435835290625
+        }
+       },
+       {
+        "label": "DA3 + NativeRefine",
+        "metrics": {
+         "P": 0.1053739562797698,
+         "ST_m": 0.021433540416080525,
+         "R_deg": 0.12841951426417164,
+         "SA_T_m": 0.00935852882912205
+        }
+       }
+      ]
+     },
+     {
+      "dataset": "TartanAir-v1",
+      "split": "DEV",
+      "population": 256,
+      "n": 246,
+      "rows": [
+       {
+        "label": "FreeGeometry",
+        "metrics": {
+         "P": 0.3089614393370874,
+         "ST_m": 0.08180515082452995,
+         "R_deg": 0.3349642502019691,
+         "SA_T_m": 0.04966350294635501
+        }
+       },
+       {
+        "label": "VGGT + NativeRefine",
+        "metrics": {
+         "P": 0.31179631749097286,
+         "ST_m": 0.08667231584355653,
+         "R_deg": 0.4192022548114167,
+         "SA_T_m": 0.05100326731726636
+        }
+       },
+       {
+        "label": "DA3 + NativeRefine",
+        "metrics": {
+         "P": 0.21860271328824454,
+         "ST_m": 0.009080235847517087,
+         "R_deg": 0.04408005868804033,
+         "SA_T_m": 0.0021813124870656278
+        }
+       }
+      ]
+     },
+     {
+      "dataset": "TUM RGB-D",
+      "split": "TEST_NEW",
+      "population": 15,
+      "n": 15,
+      "rows": [
+       {
+        "label": "FreeGeometry",
+        "metrics": {
+         "P": 0.08312219932135072,
+         "ST_m": 0.09538138359622522,
+         "R_deg": 0.826715377640733,
+         "SA_T_m": 0.04732669598414455
+        }
+       },
+       {
+        "label": "VGGT + NativeRefine",
+        "metrics": {
+         "P": 0.10303220675348383,
+         "ST_m": 0.09697477711911912,
+         "R_deg": 0.976513328285637,
+         "SA_T_m": 0.04649590991116508
+        }
+       },
+       {
+        "label": "DA3 + NativeRefine",
+        "metrics": {
+         "P": 0.057387652545637054,
+         "ST_m": 0.04099749544698801,
+         "R_deg": 0.6644515962161439,
+         "SA_T_m": 0.029167899841826564
+        }
+       }
+      ]
+     },
+     {
+      "dataset": "TUM RGB-D",
+      "split": "TEST_NEW",
+      "population": 155,
+      "n": 149,
+      "rows": [
+       {
+        "label": "FreeGeometry",
+        "metrics": {
+         "P": 0.08618328046985457,
+         "ST_m": 0.013568663997063293,
+         "R_deg": 0.464038320479611,
+         "SA_T_m": 0.009853709029688544
+        }
+       },
+       {
+        "label": "VGGT + NativeRefine",
+        "metrics": {
+         "P": 0.08653701766736467,
+         "ST_m": 0.012409787692693332,
+         "R_deg": 0.4761853582053557,
+         "SA_T_m": 0.009741294100889614
+        }
+       },
+       {
+        "label": "DA3 + NativeRefine",
+        "metrics": {
+         "P": 0.04115445923266443,
+         "ST_m": 0.008553472065449872,
+         "R_deg": 0.4188955372731142,
+         "SA_T_m": 0.006662123354762222
+        }
+       }
+      ]
+     },
+     {
+      "dataset": "TUM RGB-D",
+      "split": "TEST_NEW",
+      "population": 77,
+      "n": 73,
+      "rows": [
+       {
+        "label": "FreeGeometry",
+        "metrics": {
+         "P": 0.20516758711250074,
+         "ST_m": 0.02986580862073866,
+         "R_deg": 0.6533081580832643,
+         "SA_T_m": 0.00824068205853741
+        }
+       },
+       {
+        "label": "VGGT + NativeRefine",
+        "metrics": {
+         "P": 0.23332284594981056,
+         "ST_m": 0.0337350181987573,
+         "R_deg": 0.8497847109169568,
+         "SA_T_m": 0.008274813955448173
+        }
+       },
+       {
+        "label": "DA3 + NativeRefine",
+        "metrics": {
+         "P": 0.19999877651694387,
+         "ST_m": 0.031549787652064384,
+         "R_deg": 0.6626161303109401,
+         "SA_T_m": 0.006486402502080597
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "robustcvd",
+    "method": "RobustCVD",
+    "cells": [
+     {
+      "dataset": "nuScenes",
+      "split": "CAL",
+      "population": 15,
+      "n": 0,
+      "rows": []
+     },
+     {
+      "dataset": "nuScenes",
+      "split": "DEV",
+      "population": 18,
+      "n": 0,
+      "rows": []
+     },
+     {
+      "dataset": "TartanAir-v1",
+      "split": "CAL",
+      "population": 64,
+      "n": 61,
+      "rows": [
+       {
+        "label": "RobustCVD",
+        "metrics": {
+         "P": 4725278.508388292,
+         "ST_m": 0.31679962612446555,
+         "R_deg": 1.4433791525086528,
+         "SA_T_m": 0.19613050128339904
+        }
+       },
+       {
+        "label": "VGGT + NativeRefine",
+        "metrics": {
+         "P": 0.2157547934673069,
+         "ST_m": 0.10463667227271402,
+         "R_deg": 0.3905057188743073,
+         "SA_T_m": 0.05806342311107152
+        }
+       },
+       {
+        "label": "DA3 + NativeRefine",
+        "metrics": {
+         "P": 0.1038154661766924,
+         "ST_m": 0.021657464000240174,
+         "R_deg": 0.09628187663478696,
+         "SA_T_m": 0.009312610772974602
+        }
+       }
+      ]
+     },
+     {
+      "dataset": "TartanAir-v1",
+      "split": "DEV",
+      "population": 256,
+      "n": 253,
+      "rows": [
+       {
+        "label": "RobustCVD",
+        "metrics": {
+         "P": 716667.6820121421,
+         "ST_m": 0.1988436213496448,
+         "R_deg": 1.0510949802133194,
+         "SA_T_m": 0.13854963399522674
+        }
+       },
+       {
+        "label": "VGGT + NativeRefine",
+        "metrics": {
+         "P": 0.3105231502479097,
+         "ST_m": 0.08744259237044834,
+         "R_deg": 0.41847652702478944,
+         "SA_T_m": 0.05278226369710947
+        }
+       },
+       {
+        "label": "DA3 + NativeRefine",
+        "metrics": {
+         "P": 0.2170030695721641,
+         "ST_m": 0.009450813966111454,
+         "R_deg": 0.044115293424004345,
+         "SA_T_m": 0.002253979408826873
+        }
+       }
+      ]
+     },
+     {
+      "dataset": "TUM RGB-D",
+      "split": "TEST_NEW",
+      "population": 15,
+      "n": 13,
+      "rows": [
+       {
+        "label": "RobustCVD",
+        "metrics": {
+         "P": 0.18647409225400902,
+         "ST_m": 0.09003260166465837,
+         "R_deg": 1.1837314205709135,
+         "SA_T_m": 0.07423910058584465
+        }
+       },
+       {
+        "label": "VGGT + NativeRefine",
+        "metrics": {
+         "P": 0.09549516714490351,
+         "ST_m": 0.0904871395433105,
+         "R_deg": 0.9872178471993078,
+         "SA_T_m": 0.0472471366692573
+        }
+       },
+       {
+        "label": "DA3 + NativeRefine",
+        "metrics": {
+         "P": 0.0368361200206834,
+         "ST_m": 0.039304216047820535,
+         "R_deg": 0.6870766214652761,
+         "SA_T_m": 0.028826245246196956
+        }
+       }
+      ]
+     },
+     {
+      "dataset": "TUM RGB-D",
+      "split": "TEST_NEW",
+      "population": 155,
+      "n": 138,
+      "rows": [
+       {
+        "label": "RobustCVD",
+        "metrics": {
+         "P": 19311.605984303893,
+         "ST_m": 0.047364089854529313,
+         "R_deg": 1.2190833338053058,
+         "SA_T_m": 0.03615970291662631
+        }
+       },
+       {
+        "label": "VGGT + NativeRefine",
+        "metrics": {
+         "P": 0.084530692642542,
+         "ST_m": 0.01185730304618913,
+         "R_deg": 0.47699982893938814,
+         "SA_T_m": 0.009231487476733769
+        }
+       },
+       {
+        "label": "DA3 + NativeRefine",
+        "metrics": {
+         "P": 0.04110743209965493,
+         "ST_m": 0.008414787105264237,
+         "R_deg": 0.42794993368192524,
+         "SA_T_m": 0.0065610825896131935
+        }
+       }
+      ]
+     },
+     {
+      "dataset": "TUM RGB-D",
+      "split": "TEST_NEW",
+      "population": 77,
+      "n": 70,
+      "rows": [
+       {
+        "label": "RobustCVD",
+        "metrics": {
+         "P": 0.4610145016034148,
+         "ST_m": 0.19996816189472758,
+         "R_deg": 4.606917054799116,
+         "SA_T_m": 0.04991750595155643
+        }
+       },
+       {
+        "label": "VGGT + NativeRefine",
+        "metrics": {
+         "P": 0.21567871780262363,
+         "ST_m": 0.02929278347373186,
+         "R_deg": 0.8000491515009805,
+         "SA_T_m": 0.00797038168209079
+        }
+       },
+       {
+        "label": "DA3 + NativeRefine",
+        "metrics": {
+         "P": 0.18892921321338554,
+         "ST_m": 0.02832724272521614,
+         "R_deg": 0.6391273937121358,
+         "SA_T_m": 0.006197674080951778
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "mast3r_slam",
+    "method": "MASt3R-SLAM",
+    "cells": [
+     {
+      "dataset": "nuScenes",
+      "split": "CAL",
+      "population": 15,
+      "n": 0,
+      "rows": []
+     },
+     {
+      "dataset": "nuScenes",
+      "split": "DEV",
+      "population": 18,
+      "n": 0,
+      "rows": []
+     },
+     {
+      "dataset": "TartanAir-v1",
+      "split": "CAL",
+      "population": 64,
+      "n": 22,
+      "rows": [
+       {
+        "label": "MASt3R-SLAM",
+        "metrics": {
+         "P": 0.20006077060343563,
+         "ST_m": 0.21040882745373043,
+         "R_deg": 0.5699595593530362,
+         "SA_T_m": 0.0988564726924098
+        }
+       },
+       {
+        "label": "VGGT + NativeRefine",
+        "metrics": {
+         "P": 0.21392495084962015,
+         "ST_m": 0.1102765675460201,
+         "R_deg": 0.46731584442250695,
+         "SA_T_m": 0.06277266988436161
+        }
+       },
+       {
+        "label": "DA3 + NativeRefine",
+        "metrics": {
+         "P": 0.09422306665802851,
+         "ST_m": 0.0214131881632242,
+         "R_deg": 0.1489985420303418,
+         "SA_T_m": 0.008348407415944201
+        }
+       }
+      ]
+     },
+     {
+      "dataset": "TartanAir-v1",
+      "split": "DEV",
+      "population": 256,
+      "n": 133,
+      "rows": [
+       {
+        "label": "MASt3R-SLAM",
+        "metrics": {
+         "P": 0.4106435985318952,
+         "ST_m": 0.11027669734200186,
+         "R_deg": 0.5992166163133538,
+         "SA_T_m": 0.06737119780375574
+        }
+       },
+       {
+        "label": "VGGT + NativeRefine",
+        "metrics": {
+         "P": 0.346169283087756,
+         "ST_m": 0.08261590423070843,
+         "R_deg": 0.43125786318397963,
+         "SA_T_m": 0.05014164008310415
+        }
+       },
+       {
+        "label": "DA3 + NativeRefine",
+        "metrics": {
+         "P": 0.27133122609652566,
+         "ST_m": 0.011163101922618641,
+         "R_deg": 0.046862009897657333,
+         "SA_T_m": 0.0027107732912961683
+        }
+       }
+      ]
+     },
+     {
+      "dataset": "TUM RGB-D",
+      "split": "TEST_NEW",
+      "population": 15,
+      "n": 0,
+      "rows": []
+     },
+     {
+      "dataset": "TUM RGB-D",
+      "split": "TEST_NEW",
+      "population": 155,
+      "n": 0,
+      "rows": []
+     },
+     {
+      "dataset": "TUM RGB-D",
+      "split": "TEST_NEW",
+      "population": 77,
+      "n": 2,
+      "rows": [
+       {
+        "label": "MASt3R-SLAM",
+        "metrics": {
+         "P": 0.3770139913417372,
+         "ST_m": 0.13907324395421575,
+         "R_deg": 1.0992396722478959,
+         "SA_T_m": 0.05541304634041747
+        }
+       },
+       {
+        "label": "VGGT + NativeRefine",
+        "metrics": {
+         "P": 0.5132551269507829,
+         "ST_m": 0.12680540630646364,
+         "R_deg": 1.326163850965324,
+         "SA_T_m": 0.016703326738815253
+        }
+       },
+       {
+        "label": "DA3 + NativeRefine",
+        "metrics": {
+         "P": 0.242739119939199,
+         "ST_m": 0.02120043201173056,
+         "R_deg": 1.0342499327619912,
+         "SA_T_m": 0.007391953237167294
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "droid": {
+  "method": "DROID-SLAM",
+  "note": "Original three frames of each temporal window with the known intrinsics.",
+  "attempted": 567,
+  "outputs": 0
+ }
+}

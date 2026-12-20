@@ -1,0 +1,142 @@
+{
+ "schema": "exact_group_bootstrap_v1",
+ "method": "all G^G ordered resamples of physical groups; ratio of equal-group means minus one; inverse-CDF percentile",
+ "all_view": {
+  "map_DEV": {
+   "P_vs_native": {
+    "point": -6.102452215611542,
+    "lo": -7.893122004019726,
+    "hi": -4.557594701020107,
+    "groups": 6,
+    "resamples": 46656
+   },
+   "ST_vs_native": {
+    "point": -17.5591005844861,
+    "lo": -26.769937376753894,
+    "hi": -11.731971563166299,
+    "groups": 6,
+    "resamples": 46656
+   },
+   "P_vs_no_nuisance": {
+    "point": -0.6578308222238927,
+    "lo": -2.085579182021202,
+    "hi": 0.4649061937753496,
+    "groups": 6,
+    "resamples": 46656
+   },
+   "ST_vs_no_nuisance": {
+    "point": -2.7443143793221436,
+    "lo": -7.237271803745749,
+    "hi": 2.210152592191661,
+    "groups": 6,
+    "resamples": 46656
+   }
+  },
+  "pi3x_DEV": {
+   "P_vs_native": {
+    "point": -5.825622947633924,
+    "lo": -6.82068624877028,
+    "hi": -4.3279235950759,
+    "groups": 6,
+    "resamples": 46656
+   },
+   "ST_vs_native": {
+    "point": -14.214542690938359,
+    "lo": -18.18621534256135,
+    "hi": -11.50906104827386,
+    "groups": 6,
+    "resamples": 46656
+   },
+   "P_vs_no_nuisance": {
+    "point": 0.20706634266849377,
+    "lo": -1.5210563571218638,
+    "hi": 1.6394343119572774,
+    "groups": 6,
+    "resamples": 46656
+   },
+   "ST_vs_no_nuisance": {
+    "point": -1.6842690863315246,
+    "lo": -6.456861195104279,
+    "hi": 2.8382379497853494,
+    "groups": 6,
+    "resamples": 46656
+   }
+  },
+  "map_CAL": {
+   "P_vs_native": {
+    "point": 0.635896688056925,
+    "lo": -3.0131383439809256,
+    "hi": 4.533045628084076,
+    "groups": 4,
+    "resamples": 256
+   },
+   "ST_vs_native": {
+    "point": -5.892445036814175,
+    "lo": -21.29604665224979,
+    "hi": 3.3513744639725562,
+    "groups": 4,
+    "resamples": 256
+   },
+   "P_vs_no_nuisance": {
+    "point": 1.0518234028437767,
+    "lo": -0.6769038815340966,
+    "hi": 3.2763536270274063,
+    "groups": 4,
+    "resamples": 256
+   },
+   "ST_vs_no_nuisance": {
+    "point": -1.518669002657691,
+    "lo": -4.019060280639286,
+    "hi": 1.010940477080302,
+    "groups": 4,
+    "resamples": 256
+   }
+  },
+  "pi3x_CAL": {
+   "P_vs_native": {
+    "point": -1.172008963112492,
+    "lo": -3.6811665293868034,
+    "hi": 1.946770587558233,
+    "groups": 4,
+    "resamples": 256
+   },
+   "ST_vs_native": {
+    "point": -7.5797966036760585,
+    "lo": -26.330595149433744,
+    "hi": 6.611863216161806,
+    "groups": 4,
+    "resamples": 256
+   },
+   "P_vs_no_nuisance": {
+    "point": 0.9116430853987723,
+    "lo": 0.047744861089826784,
+    "hi": 1.7960975422763426,
+    "groups": 4,
+    "resamples": 256
+   },
+   "ST_vs_no_nuisance": {
+    "point": -0.6016279295419147,
+    "lo": -16.253221823360775,
+    "hi": 10.69777948496946,
+    "groups": 4,
+    "resamples": 256
+   }
+  }
+ },
+ "reference_view_dev_full_vs_no_nuisance": {
+  "map_nusc": {
+   "point": 1.3812354407638283,
+   "lo": -2.436393055798647,
+   "hi": 4.261795499404508,
+   "groups": 6,
+   "resamples": 46656
+  },
+  "pi3x_nusc": {
+   "point": 1.0117469811011581,
+   "lo": -3.8557075890026438,
+   "hi": 4.513107165806085,
+   "groups": 6,
+   "resamples": 46656
+  }
+ }
+}

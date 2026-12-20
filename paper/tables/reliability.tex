@@ -1,0 +1,25 @@
+\begin{table*}[t]
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Paired-window deltas quantify typical gains and upper-tail worsening relative to native. Deltas are NativeRefine minus native: mean, median, and 95th percentile. Negative deltas indicate improvement; lower is better for every reported statistic. W counts windows worsening by more than 5\% over nonzero-reference pairs; all windows contribute to delta statistics. Shared-scale point deltas are relative and translation deltas are cm.}
+\label{tab:reliability}
+\begin{tabular}{llrrrrrrrr}
+\toprule
+Cohort & Model & \multicolumn{4}{c}{Shared-scale point delta (relative)} & \multicolumn{4}{c}{Shared-scale $T$ delta (cm)} \\
+ & & Mean $\downarrow$ & Median $\downarrow$ & p95 $\downarrow$ & W $\downarrow$ & Mean $\downarrow$ & Median $\downarrow$ & p95 $\downarrow$ & W $\downarrow$ \\
+\midrule
+nuScenes DEV & MapAnything & -0.0027 & -0.0024 & 0.0009 & 1/18 & -8.34 & -7.32 & -0.57 & 0/18 \\
+nuScenes DEV & Pi3X & -0.0015 & -0.0017 & 0.0009 & 1/18 & -5.19 & -4.55 & -1.68 & 0/18 \\
+TartanAir DEV & MapAnything & -0.0039 & -0.0029 & 0.0004 & 0/256 & -3.67 & -3.28 & -0.73 & 0/256 \\
+TartanAir DEV & Pi3X & -0.0013 & -0.0008 & 0.0014 & 1/256 & -1.16 & -1.38 & 3.16 & 33/256 \\
+nuScenes CAL & MapAnything & -0.0013 & 0.0000 & 0.0011 & 0/15 & -2.06 & -4.04 & 5.60 & 4/15 \\
+nuScenes CAL & Pi3X & 0.0000 & 0.0000 & 0.0029 & 1/15 & -0.91 & -1.47 & 7.79 & 5/15 \\
+TartanAir CAL & MapAnything & -0.0049 & -0.0020 & -0.0003 & 0/64 & -5.27 & -3.43 & -0.90 & 1/64 \\
+TartanAir CAL & Pi3X & -0.0006 & -0.0004 & 0.0058 & 3/64 & -0.34 & -1.19 & 7.49 & 9/64 \\
+TUM observed & MapAnything & -0.0014 & -0.0012 & 0.0016 & 4/155 & -0.63 & -0.59 & 0.16 & 12/155 \\
+TUM observed & Pi3X & -0.0003 & -0.0002 & 0.0019 & 14/155 & 0.03 & 0.01 & 0.76 & 71/155 \\
+TUM fresh & MapAnything & -0.0003 & -0.0003 & 0.0100 & 11/92 & -1.01 & -0.81 & 0.36 & 7/92 \\
+TUM fresh & Pi3X & -0.0009 & -0.0003 & 0.0041 & 6/92 & -0.29 & -0.06 & 0.83 & 32/92 \\
+\bottomrule
+\end{tabular}
+\end{table*}
